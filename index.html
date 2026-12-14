@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rayshond Hall // Members Only</title>
+  <style>
+    :root {
+      --bg: #050203;
+      --card: rgba(12, 5, 7, 0.84);
+      --border: rgba(255, 30, 60, 0.38);
+      --red: #ff1e3c;
+      --red-glow: rgba(255, 30, 60, 0.75);
+      --text: #fff0f2;
+      --muted: #c99aa2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Consolas", "Courier New", monospace;
+      display: flex;
+      justify-content: center;
+      padding: 36px 18px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* Dedicated full-screen animated GIF layer */
+    #bgGif {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      z-index: 0;
+      filter: brightness(0.45) contrast(1.15);
+      pointer-events: none;
+    }
+    /* Subtle CRT scanlines */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 2px,
+        rgba(0, 0, 0, 0.28) 3px
+      );
+      z-index: 1;
+      pointer-events: none;
+    }
+    .container {
+      width: 100%;
+      max-width: 500px;
+      position: relative;
+      z-index: 2;
+    }
+    .ascii-banner {
+      color: var(--red);
+      font-size: 9px;
+      line-height: 1.15;
+      text-align: center;
+      text-shadow: 0 0 14px var(--red-glow), 0 2px 6px #000;
+      margin-bottom: 18px;
+      user-select: none;
+      overflow-x: auto;
+    }
+    .profile {
+      text-align: center;
+      margin-bottom: 24px;
+      background: rgba(10, 4, 6, 0.8);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 14px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.65);
+    }
+    .profile h1 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: 1.5px;
+      color: #ffffff;
+      text-shadow: 0 0 12px rgba(255, 30, 60, 0.45);
+    }
+    .profile p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .status-pill {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 30, 60, 0.14);
+      border: 1px solid rgba(255, 30, 60, 0.5);
+      color: var(--red);
+      font-size: 12px;
+      text-shadow: 0 0 8px rgba(255, 30, 60, 0.4);
+    }
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 18px;
+      text-decoration: none;
+      color: var(--text);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.65);
+      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--red);
+      box-shadow: 0 0 24px rgba(255, 30, 60, 0.4);
+    }
+    .link-card.featured {
+      border-color: rgba(255, 30, 60, 0.75);
+      background: rgba(24, 6, 10, 0.9);
+    }
+    .link-title {
+      font-weight: bold;
+      font-size: 15px;
+      display: block;
+      color: #ffffff;
+    }
+    .link-card.featured .link-title {
+      color: var(--red);
+      text-shadow: 0 0 10px rgba(255, 30, 60, 0.35);
+    }
+    .link-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+      display: block;
+    }
+    .arrow {
+      color: var(--red);
+      font-weight: bold;
+      font-size: 16px;
+    }
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 12px;
+      color: var(--muted);
+      text-shadow: 0 1px 4px #000;
+    }
+  </style>
+</head>
+<body>
+  <img id="bgGif" src="bg.gif" alt="" />
+
+  <div class="container">
+    <pre class="ascii-banner">
+___  ___ _____ ___  ___ ______  _____  ______  _____     _____  _   _  _     __   __
+
+|  \/  ||  ___||  \/  | | ___ \|  ___| | ___ \/  ___|   |  _  || \ | || |    \ \ / /
+| .  . || |__  | .  . | | |_/ /| |__   | |_/ /\ `--.    | | | ||  \| || |     \ V / 
+| |\/| ||  __| | |\/| | | ___ \|  __|  |    /  `--. \   | | | || . ` || |      \ /  
+| |  | || |___ | |  | | | |_/ /| |___  | |\ \ /\__/ /   \ \_/ /| |\  || |____  | |  
+\_|  |_/\____/ \_|  |_/ \____/ \____/  \_| \_|\____/     \___/ \_| \_/\_____/  \_/  
+    </pre>
+
+    <div class="profile">
+      <h1>Rayshond Hall</h1>
+      <p>CS • Cybersecurity • Python • C++ • AWS<br />Chicago, IL</p>
+      <span class="status-pill">● Available for Projects & Custom Visuals</span>
+    </div>
+
+    <div class="links" id="linkList"></div>
+
+    <footer>© 2026 Rayshond Hall • Visuals rendered with Artscii</footer>
+  </div>
+
+  <script>
+    const MY_LINKS = [
+      {
+        title: "Artscii Pro — CRT ASCII Generator",
+        subtitle: "Turn photos, GIFs & music videos into glowing ASCII art",
+        url: "https://github.com",
+        featured: true
+      },
+      {
+        title: "Get Artscii Pro License ($4.99)",
+        subtitle: "Unlock Ultra-HD, 40 FPS Audio Videos & Windows App",
+        url: "https://gumroad.com",
+        featured: false
+      },
+      {
+        title: "GitHub Portfolio (@Rayshond)",
+        subtitle: "Network Intrusion Monitor, ISS Health Dashboard & Code",
+        url: "https://github.com",
+        featured: false
+      },
+      {
+        title: "Book Custom Spotify Canvas / Visualizer",
+        subtitle: "DM or email for custom 9:16 looping CRT ASCII edits",
+        url: "mailto:rayshondhall4@https://gmail.com",
+        featured: false
+      }
+    ];
+
+    const container = document.getElementById("linkList");
+    MY_LINKS.forEach(item => {
+      const a = document.createElement("a");
+      a.href = item.url;
+      a.target = item.url.startsWith("mailto:") ? "_self" : "_blank";
+      a.className = "link-card" + (item.featured ? " featured" : "");
+      a.innerHTML = `
+        <div>
+          <span class="link-title">${item.title}</span>
+          <span class="link-sub">${item.subtitle}</span>
+        </div>
+        <span class="arrow">→</span>
+      `;
+      container.appendChild(a);
+    });
+  </script>
+</body>
+</html>
